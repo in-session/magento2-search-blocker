@@ -110,6 +110,13 @@ class PreventSearchOnController
             if ($normalized === '') {
                 return $proceed();
             }
+            
+            if (
+                $this->config->isRegexFilterEnabled()
+                && preg_match(Config::FILE_QUERY_PATTERN, $normalized) === 1
+            ) {
+                throw new LocalizedException(__('This search term is not allowed.'));
+            }
 
             // SQL injection detection
             if (
