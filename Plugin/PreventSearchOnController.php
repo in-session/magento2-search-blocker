@@ -167,7 +167,9 @@ class PreventSearchOnController
         $redirectPath = $this->config->getRedirectPath();
         $resultRedirect = $this->redirectFactory->create();
 
-        if ($redirectPath) {
+        if ($redirectPath === '/') {
+            $resultRedirect->setPath('');
+        } elseif ($redirectPath) {
             $resultRedirect->setUrl($redirectPath);
         } else {
             $resultRedirect->setPath('noroute');
