@@ -50,6 +50,13 @@ class Config
         '/(union|select|insert|delete|update|drop|sleep|benchmark|waitfor|concat|information_schema|%27|%22|\'|--|%23|%3B|%3D|\sor\s|\sand\s|%C0%A7|%C0%A2)/i';
 
     /**
+     * Matches search terms that consist entirely of a filename or file path
+     * with a listed extension, such as "package.json" or "term/index.module.js".
+     */
+    public const FILE_QUERY_PATTERN =
+    '~\A/?(?:[a-z0-9_.-]+/)*[a-z0-9_.-]+\.(?:js|mjs|json|jsp|css|map|woff2?|ico|svg|php|phtml)\z~i';
+    
+    /**
      * Safer API regex – detects SQL keywords as full words to avoid false positives.
      * Used for REST and GraphQL APIs, where input is more structured.
      */
