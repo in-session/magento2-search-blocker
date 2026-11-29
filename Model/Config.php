@@ -54,7 +54,7 @@ class Config
      * with a listed extension, such as "package.json" or "term/index.module.js".
      */
     public const FILE_QUERY_PATTERN =
-    '~\A/?(?:[a-z0-9_.-]+/)*[a-z0-9_.-]+\.(?:js|mjs|json|jsp|css|map|woff2?|ico|svg|php|phtml)\z~i';
+        '~\A/?(?:[a-z0-9_.-]+/)*[a-z0-9_.-]+\.(?:js|mjs|json|jsp|css|map|woff2?|ico|svg|php|phtml)\z~i';
     
     /**
      * Safer API regex – detects SQL keywords as full words to avoid false positives.
